@@ -1,9 +1,9 @@
 {
   "channel": "nightly",
-  "message": "Dual-architecture validation did not complete. No release was published.",
-  "releaseId": "nightly-2026-12-07",
+  "message": "Full dual-architecture validation is running. Downloads will appear after both architecture gates pass.",
+  "releaseId": "nightly-2026-12-08",
   "schema": "lean.cuda.build-status/v1",
-  "startedAt": "2026-12-07T20:22:53Z",
-  "state": "failed",
-  "updatedAt": "2026-12-08T00:56:14Z"
+  "startedAt": "2026-12-08T19:12:45Z",
+  "state": "running",
+  "updatedAt": "2026-12-08T19:12:45Z"
 }
