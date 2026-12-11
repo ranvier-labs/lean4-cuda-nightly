@@ -16,14 +16,11 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     if: github.event_name == 'workflow_dispatch' || vars.PUBLISH_PAGES == 'true'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -64,7 +61,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Restore generated API reference
         id: api-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/lean-cuda-api-docs
           key: api-docs-${{ steps.api.outputs.release_id }}-${{ env.DOCGEN_COMMIT }}-${{ hashFiles('scripts/api_docs.py') }}
@@ -128,10 +125,20 @@ jobs:
           python3 scripts/api_docs.py publish \
             --build-dir "$RUNNER_TEMP/lean-cuda-api-docs" \
             --site-dir _site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || vars.PUBLISH_PAGES == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
