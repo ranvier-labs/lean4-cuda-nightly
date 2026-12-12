@@ -1,0 +1,86 @@
+{
+  "artifacts": [
+    {
+      "architecture": "x86_64",
+      "checksumUrl": "https://github.com/ranvier-labs/lean4-cuda-nightly/releases/download/nightly-2026-12-11/lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux.tar.zst.sha256",
+      "hostSystem": "Linux",
+      "manifest": {
+        "fileCount": 15728,
+        "name": "lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux.manifest.json",
+        "schema": "lean.cuda.release-manifest/v1",
+        "sha256": "12c411aab981e9f62054280806bbfc3b68983b0b87c10b000a859553a7ec0cea",
+        "size": 3154645,
+        "url": "https://github.com/ranvier-labs/lean4-cuda-nightly/releases/download/nightly-2026-12-11/lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux.manifest.json"
+      },
+      "name": "lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux.tar.zst",
+      "sassArchitectures": [
+        "sm_90a",
+        "sm_100a",
+        "sm_120a"
+      ],
+      "sha256": "eca3a8ad9dbc8ec2981e03aa32ab86fbb5d18e44ea9ae007bd86752f0f429c45",
+      "size": 581914004,
+      "url": "https://github.com/ranvier-labs/lean4-cuda-nightly/releases/download/nightly-2026-12-11/lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux.tar.zst"
+    },
+    {
+      "architecture": "aarch64",
+      "checksumUrl": "https://github.com/ranvier-labs/lean4-cuda-nightly/releases/download/nightly-2026-12-11/lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux_aarch64.tar.zst.sha256",
+      "hostSystem": "Linux",
+      "manifest": {
+        "fileCount": 15728,
+        "name": "lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux_aarch64.manifest.json",
+        "schema": "lean.cuda.release-manifest/v1",
+        "sha256": "bb6937c505a85e96b94fa20e4d2902ef7624056c76917033fc8c485fd80e1cb2",
+        "size": 3154641,
+        "url": "https://github.com/ranvier-labs/lean4-cuda-nightly/releases/download/nightly-2026-12-11/lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux_aarch64.manifest.json"
+      },
+      "name": "lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux_aarch64.tar.zst",
+      "sassArchitectures": [
+        "sm_90a",
+        "sm_100a",
+        "sm_121a"
+      ],
+      "sha256": "059be7430be95e33d85efe0a4047f550ee3c245ea1a3330fb7684c28cdd1a01e",
+      "size": 581822056,
+      "url": "https://github.com/ranvier-labs/lean4-cuda-nightly/releases/download/nightly-2026-12-11/lean-4.33.0-cuda-nightly.20261211.ge89f69521dbd-linux_aarch64.tar.zst"
+    }
+  ],
+  "build": {
+    "cudaToolkitVersion": "13.0.88",
+    "ptxArchitecture": "compute_90",
+    "validation": {
+      "extractedSmoke": true,
+      "failures": 0,
+      "registered": 4081,
+      "skipped": 12,
+      "umbrellaModules": 124
+    },
+    "workflowUrl": "https://github.com/ranvier-labs/lean4-cuda-backend/actions/runs/48875844748"
+  },
+  "channel": "nightly",
+  "contentPolicy": {
+    "privateLeanSources": "excluded",
+    "sdkHeaders": "included"
+  },
+  "gates": {
+    "dualArchitectureCI": "passed",
+    "h100": "not-run",
+    "performanceClaims": false
+  },
+  "id": "nightly-2026-12-11",
+  "installation": {
+    "elanToolchain": "ranvier-labs/lean4-cuda-nightly:nightly-2026-12-11",
+    "repository": "ranvier-labs/lean4-cuda-nightly"
+  },
+  "limitations": [
+    "Experimental nightly APIs may change incompatibly.",
+    "This release carries no H100 performance claim."
+  ],
+  "publishedAt": "2026-12-12T01:25:42Z",
+  "schema": "lean.cuda.release/v1",
+  "source": {
+    "commit": "e89f69521dbdf7b13b2f7558e4be93f1798b29c4",
+    "visibility": "private"
+  },
+  "version": "4.33.0-cuda-nightly.20261211.ge89f69521dbd"
+}
